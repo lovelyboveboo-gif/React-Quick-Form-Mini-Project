@@ -16,11 +16,11 @@ export default function MovieSurveyForm() {
     const newErrors = {};
 
     if (!name.trim()) {
-      newErrors.name = "กรุณากรอกชื่อ";
+      newErrors.name = "โปรดใส่ชื่อของคุณ";
     }
 
     if (!email.trim()) {
-      newErrors.email = "กรุณากรอกอีเมล";
+      newErrors.email = "โปรดใส่อีเมลของคุณ";
     } else if (!EMAIL_PATTERN.test(email.trim())) {
       newErrors.email = "รูปแบบอีเมลไม่ถูกต้อง";
     }
