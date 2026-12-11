@@ -1,6 +1,5 @@
 import { formatMovieTitle } from "../../utils/movie";
 import Button from "../ui/Button";
-import Card from "../ui/Card";
 import SummaryItem from "../ui/SummaryItem";
 
 // summary: { name, email, movie, comment }
@@ -8,7 +7,8 @@ export default function SurveySummary({ summary, onRestart }) {
   const { name, email, movie, comment } = summary;
 
   return (
-    <Card title="ส่งแบบสำรวจสำเร็จ">
+    <div className="p-6">
+      <h2 className="mb-6 text-lg font-medium">ส่งแบบสำรวจสำเร็จ</h2>
       <dl className="mb-6 space-y-4">
         <SummaryItem label="ชื่อ">{name}</SummaryItem>
         <SummaryItem label="อีเมล">{email}</SummaryItem>
@@ -23,6 +23,6 @@ export default function SurveySummary({ summary, onRestart }) {
       </dl>
 
       <Button onClick={onRestart}>เริ่มทำแบบสำรวจใหม่</Button>
-    </Card>
+    </div>
   );
 }

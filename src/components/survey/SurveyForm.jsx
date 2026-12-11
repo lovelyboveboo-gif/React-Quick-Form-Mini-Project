@@ -1,5 +1,4 @@
 import Button from "../ui/Button";
-import Card from "../ui/Card";
 import TextField from "../ui/TextField";
 import MovieList from "./MovieList";
 
@@ -19,8 +18,7 @@ export default function SurveyForm({
   };
 
   return (
-    <Card title="Movie Survey">
-      <form onSubmit={handleSubmit} noValidate className="space-y-6">
+    <form onSubmit={handleSubmit} noValidate className="space-y-6 p-6">
         <TextField
           id="name"
           label="ชื่อ"
@@ -58,7 +56,6 @@ export default function SurveyForm({
           </Button>
           <Button type="submit">ส่งแบบสำรวจ</Button>
         </div>
-      </form>
-    </Card>
+    </form>
   );
 }
