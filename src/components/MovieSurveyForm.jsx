@@ -8,6 +8,7 @@ export default function MovieSurveyForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [selectedMovie, setSelectedMovie] = useState("");
+  const [comment, setComment] = useState("");
   const [errors, setErrors] = useState({});
 
   // ตรวจข้อมูลทุกช่อง แล้วคืนค่าเป็น object ของข้อความ error
@@ -103,6 +104,19 @@ export default function MovieSurveyForm() {
         </div>
         {errors.movie && <p className="mt-1 text-sm text-red-500">{errors.movie}</p>}
       </fieldset>
+
+      <div>
+        <label htmlFor="comment" className="mb-1 block font-medium text-gray-700">
+          ความคิดเห็นเกี่ยวกับหนัง
+        </label>
+        <textarea
+          id="comment"
+          rows={4}
+          value={comment}
+          onChange={(event) => setComment(event.target.value)}
+          className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+        />
+      </div>
 
       <button
         type="submit"
