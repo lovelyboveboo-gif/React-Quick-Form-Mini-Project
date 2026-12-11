@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { movies } from "../constants/movies";
+import { findMovieByTitle } from "../utils/movie";
 import { hasErrors, validateSurvey } from "../utils/validation";
+import MovieList from "./survey/MovieList";
 import SurveySummary from "./SurveySummary";
+import Button from "./ui/Button";
+import Card from "./ui/Card";
+import TextField from "./ui/TextField";
 
 export default function MovieSurveyForm() {
   const [name, setName] = useState("");
@@ -37,7 +42,7 @@ export default function MovieSurveyForm() {
       <SurveySummary
         name={name.trim()}
         email={email.trim()}
-        movie={movies.find((movie) => movie.title === selectedMovie)}
+        movie={findMovieByTitle(movies, selectedMovie)}
         comment={comment.trim()}
         onRestart={resetForm}
       />
@@ -45,101 +50,46 @@ export default function MovieSurveyForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="mx-auto max-w-xl space-y-6 rounded-xl bg-white p-8 shadow-md"
-    >
-      <h1 className="text-2xl font-bold text-gray-900">Movie Survey</h1>
-
-      <div>
-        <label htmlFor="name" className="mb-1 block font-medium text-gray-700">
-          ชื่อ <span className="text-red-500">*</span>
-        </label>
-        <input
+    <Card title="Movie Survey">
+      <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        <TextField
           id="name"
-          type="text"
+          label="ชื่อ"
           value={name}
-          onChange={(event) => setName(event.target.value)}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+          onChange={setName}
+          error={errors.name}
+          required
         />
-        {errors.name && <p className="mt-1 text-sm text-red-500">{errors.name}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="email" className="mb-1 block font-medium text-gray-700">
-          อีเมล <span className="text-red-500">*</span>
-        </label>
-        <input
+        <TextField
           id="email"
           type="email"
+          label="อีเมล"
           value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+          onChange={setEmail}
+          error={errors.email}
+          required
         />
-        {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email}</p>}
-      </div>
-
-      <fieldset>
-        <legend className="mb-2 font-medium text-gray-700">
-          เลือกหนังที่คุณชอบ <span className="text-red-500">*</span>
-        </legend>
-        <div className="space-y-2">
-          {movies.map((movie) => (
-            <label
-              key={movie.title}
-              className="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50 has-checked:border-blue-500 has-checked:bg-blue-50"
-            >
-              <input
-                type="radio"
-                name="movie"
-                value={movie.title}
-                checked={selectedMovie === movie.title}
-                onChange={(event) => setSelectedMovie(event.target.value)}
-                className="mt-1"
-              />
-              <span>
-                <span className="block font-medium text-gray-900">
-                  {movie.title} ({movie.year})
-                </span>
-                <span className="block text-sm text-gray-500">
-                  Director: {movie.director}
-                </span>
-              </span>
-            </label>
-          ))}
-        </div>
-        {errors.movie && <p className="mt-1 text-sm text-red-500">{errors.movie}</p>}
-      </fieldset>
-
-      <div>
-        <label htmlFor="comment" className="mb-1 block font-medium text-gray-700">
-          ความคิดเห็นเกี่ยวกับหนัง
-        </label>
-        <textarea
+        <MovieList
+          movies={movies}
+          selectedMovie={selectedMovie}
+          onSelect={setSelectedMovie}
+          error={errors.movie}
+        />
+        <TextField
           id="comment"
-          rows={4}
+          label="ความคิดเห็นเกี่ยวกับหนัง"
           value={comment}
-          onChange={(event) => setComment(event.target.value)}
-          className="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none"
+          onChange={setComment}
+          multiline
         />
-      </div>
 
-      <div className="flex gap-3">
-        <button
-          type="button"
-          onClick={resetForm}
-          className="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 hover:bg-gray-50"
-        >
-          รีเซ็ต
-        </button>
-        <button
-          type="submit"
-          className="flex-1 rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
-        >
-          ส่งแบบสำรวจ
-        </button>
-      </div>
-    </form>
+        <div className="flex gap-3">
+          <Button variant="secondary" onClick={resetForm}>
+            รีเซ็ต
+          </Button>
+          <Button type="submit">ส่งแบบสำรวจ</Button>
+        </div>
+      </form>
+    </Card>
   );
 }
