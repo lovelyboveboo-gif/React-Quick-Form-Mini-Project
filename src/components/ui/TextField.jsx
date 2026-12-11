@@ -21,6 +21,10 @@ export default function TextField({
   const stateClass = error ? ERROR_INPUT_CLASS : NORMAL_INPUT_CLASS;
 
   // props ที่ input และ textarea ใช้เหมือนกัน
+  // 🎛️ Controlled Input = ช่องกรอกที่ state เป็นคนคุม
+  //   value    → ข้อความในช่องตรงกับ state เสมอ
+  //   onChange → พิมพ์แล้ว ส่งข้อความใหม่ขึ้นไปเปลี่ยน state (updateField ใน hooks/useSurveyForm.js)
+  //   event.target.value = ข้อความทั้งหมดในช่องตอนนี้
   const fieldProps = {
     id,
     value,
