@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { movies } from "../data/movies";
+import { movies } from "../constants/movies";
 import SurveySummary from "./SurveySummary";
 
 // รูปแบบอีเมล: ข้อความ@ข้อความ.ข้อความ และห้ามมีช่องว่าง
