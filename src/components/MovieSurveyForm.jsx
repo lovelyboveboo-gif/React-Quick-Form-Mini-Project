@@ -45,8 +45,8 @@ export default function MovieSurveyForm() {
     }
   };
 
-  // ล้างค่าทุกช่อง แล้วกลับไปหน้าฟอร์ม
-  const handleRestart = () => {
+  // ล้างค่าทุกช่องและ error (ใช้ทั้งปุ่มรีเซ็ต และปุ่มเริ่มใหม่ในหน้าสรุป)
+  const resetForm = () => {
     setName("");
     setEmail("");
     setSelectedMovie("");
@@ -62,7 +62,7 @@ export default function MovieSurveyForm() {
         email={email.trim()}
         movie={movies.find((movie) => movie.title === selectedMovie)}
         comment={comment.trim()}
-        onRestart={handleRestart}
+        onRestart={resetForm}
       />
     );
   }
@@ -148,12 +148,21 @@ export default function MovieSurveyForm() {
         />
       </div>
 
-      <button
-        type="submit"
-        className="w-full rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
-      >
-        ส่งแบบสำรวจ
-      </button>
+      <div className="flex gap-3">
+        <button
+          type="button"
+          onClick={resetForm}
+          className="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 font-medium text-gray-700 hover:bg-gray-50"
+        >
+          รีเซ็ต
+        </button>
+        <button
+          type="submit"
+          className="flex-1 rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+        >
+          ส่งแบบสำรวจ
+        </button>
+      </div>
     </form>
   );
 }
