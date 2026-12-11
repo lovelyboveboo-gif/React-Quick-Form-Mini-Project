@@ -1,9 +1,12 @@
-import { formatMovieTitle } from "../utils/movie";
-import Button from "./ui/Button";
-import Card from "./ui/Card";
-import SummaryItem from "./ui/SummaryItem";
+import { formatMovieTitle } from "../../utils/movie";
+import Button from "../ui/Button";
+import Card from "../ui/Card";
+import SummaryItem from "../ui/SummaryItem";
 
-export default function SurveySummary({ name, email, movie, comment, onRestart }) {
+// summary: { name, email, movie, comment }
+export default function SurveySummary({ summary, onRestart }) {
+  const { name, email, movie, comment } = summary;
+
   return (
     <Card title="ส่งแบบสำรวจสำเร็จ">
       <dl className="mb-6 space-y-4">
