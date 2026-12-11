@@ -18,10 +18,12 @@ export default function SurveyForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-6 p-6">
+    <form onSubmit={handleSubmit} noValidate>
+      <div className="space-y-6 p-6">
         <TextField
           id="name"
           label="ชื่อ"
+          placeholder="กรุณากรอกชื่อของคุณ"
           value={formData.name}
           onChange={(value) => onFieldChange("name", value)}
           error={errors.name}
@@ -31,6 +33,7 @@ export default function SurveyForm({
           id="email"
           type="email"
           label="อีเมล"
+          placeholder="example@email.com"
           value={formData.email}
           onChange={(value) => onFieldChange("email", value)}
           error={errors.email}
@@ -45,17 +48,19 @@ export default function SurveyForm({
         <TextField
           id="comment"
           label="ความคิดเห็นเกี่ยวกับหนัง"
+          placeholder="พิมพ์ความคิดเห็นของคุณที่นี่..."
           value={formData.comment}
           onChange={(value) => onFieldChange("comment", value)}
           multiline
         />
+      </div>
 
-        <div className="flex gap-3">
-          <Button variant="secondary" onClick={onReset}>
-            รีเซ็ต
-          </Button>
-          <Button type="submit">ส่งแบบสำรวจ</Button>
-        </div>
+      <div className="flex gap-3 p-6 pt-0">
+        <Button variant="secondary" onClick={onReset}>
+          รีเซ็ต
+        </Button>
+        <Button type="submit">ส่งแบบสำรวจ</Button>
+      </div>
     </form>
   );
 }

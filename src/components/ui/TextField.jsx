@@ -1,8 +1,10 @@
 import FieldError from "./FieldError";
 import LabelText from "./LabelText";
 
-const INPUT_CLASS =
-  "w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none";
+const BASE_INPUT_CLASS =
+  "flex w-full rounded-md border bg-white px-3 py-2 text-base placeholder:text-neutral-500 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none md:text-sm";
+const NORMAL_INPUT_CLASS = "border-neutral-200 focus-visible:ring-neutral-950";
+const ERROR_INPUT_CLASS = "border-red-500 focus-visible:ring-red-500";
 
 export default function TextField({
   id,
@@ -10,25 +12,36 @@ export default function TextField({
   value,
   onChange,
   error,
+  placeholder,
   required = false,
   type = "text",
   multiline = false,
   rows = 4,
 }) {
+  const stateClass = error ? ERROR_INPUT_CLASS : NORMAL_INPUT_CLASS;
+
   // props ที่ input และ textarea ใช้เหมือนกัน
   const fieldProps = {
     id,
     value,
+    placeholder,
     onChange: (event) => onChange(event.target.value),
-    className: INPUT_CLASS,
   };
 
   return (
-    <div>
-      <label htmlFor={id} className="mb-1 block font-medium text-gray-700">
+    <div className="space-y-2">
+      <label htmlFor={id} className="block text-sm font-medium">
         <LabelText text={label} required={required} />
       </label>
-      {multiline ? <textarea rows={rows} {...fieldProps} /> : <input type={type} {...fieldProps} />}
+      {multiline ? (
+        <textarea
+          rows={rows}
+          className={`${BASE_INPUT_CLASS} ${stateClass} min-h-20`}
+          {...fieldProps}
+        />
+      ) : (
+        <input type={type} className={`${BASE_INPUT_CLASS} ${stateClass} h-10`} {...fieldProps} />
+      )}
       <FieldError message={error} />
     </div>
   );
