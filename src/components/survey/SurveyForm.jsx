@@ -1,3 +1,4 @@
+import { RefreshCw, Send } from "lucide-react";
 import Button from "../ui/Button";
 import TextField from "../ui/TextField";
 import MovieList from "./MovieList";
@@ -55,11 +56,15 @@ export default function SurveyForm({
         />
       </div>
 
-      <div className="flex gap-3 p-6 pt-0">
-        <Button variant="secondary" onClick={onReset}>
+      <div className="flex items-center justify-between border-t border-neutral-200 p-6 pt-4">
+        <Button variant="outline" onClick={onReset}>
+          <RefreshCw />
           รีเซ็ต
         </Button>
-        <Button type="submit">ส่งแบบสำรวจ</Button>
+        <Button variant="gradient" type="submit">
+          <Send />
+          ส่งแบบสำรวจ
+        </Button>
       </div>
     </form>
   );
