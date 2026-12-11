@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { movies } from "../data/movies";
 
 // รูปแบบอีเมล: ข้อความ@ข้อความ.ข้อความ และห้ามมีช่องว่าง
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -6,6 +7,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function MovieSurveyForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [selectedMovie, setSelectedMovie] = useState("");
   const [errors, setErrors] = useState({});
 
   // ตรวจข้อมูลทุกช่อง แล้วคืนค่าเป็น object ของข้อความ error
@@ -20,6 +22,10 @@ export default function MovieSurveyForm() {
       newErrors.email = "กรุณากรอกอีเมล";
     } else if (!EMAIL_PATTERN.test(email.trim())) {
       newErrors.email = "รูปแบบอีเมลไม่ถูกต้อง";
+    }
+
+    if (!selectedMovie) {
+      newErrors.movie = "กรุณาเลือกหนังที่คุณชอบ";
     }
 
     return newErrors;
@@ -65,6 +71,38 @@ export default function MovieSurveyForm() {
         />
         {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email}</p>}
       </div>
+
+      <fieldset>
+        <legend className="mb-2 font-medium text-gray-700">
+          เลือกหนังที่คุณชอบ <span className="text-red-500">*</span>
+        </legend>
+        <div className="space-y-2">
+          {movies.map((movie) => (
+            <label
+              key={movie.title}
+              className="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-3 hover:bg-gray-50 has-checked:border-blue-500 has-checked:bg-blue-50"
+            >
+              <input
+                type="radio"
+                name="movie"
+                value={movie.title}
+                checked={selectedMovie === movie.title}
+                onChange={(event) => setSelectedMovie(event.target.value)}
+                className="mt-1"
+              />
+              <span>
+                <span className="block font-medium text-gray-900">
+                  {movie.title} ({movie.year})
+                </span>
+                <span className="block text-sm text-gray-500">
+                  Director: {movie.director}
+                </span>
+              </span>
+            </label>
+          ))}
+        </div>
+        {errors.movie && <p className="mt-1 text-sm text-red-500">{errors.movie}</p>}
+      </fieldset>
 
       <button
         type="submit"
