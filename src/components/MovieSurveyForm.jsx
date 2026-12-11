@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { movies } from "../data/movies";
+import SurveySummary from "./SurveySummary";
 
 // รูปแบบอีเมล: ข้อความ@ข้อความ.ข้อความ และห้ามมีช่องว่าง
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -10,6 +11,7 @@ export default function MovieSurveyForm() {
   const [selectedMovie, setSelectedMovie] = useState("");
   const [comment, setComment] = useState("");
   const [errors, setErrors] = useState({});
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   // ตรวจข้อมูลทุกช่อง แล้วคืนค่าเป็น object ของข้อความ error
   const validate = () => {
@@ -34,8 +36,36 @@ export default function MovieSurveyForm() {
 
   const handleSubmit = (event) => {
     event.preventDefault(); // กันไม่ให้หน้าเว็บรีโหลดตอนกดส่ง
-    setErrors(validate());
+    const newErrors = validate();
+    setErrors(newErrors);
+
+    // ไม่มี error เลย = ข้อมูลถูกต้อง ไปหน้าสรุปได้
+    if (Object.keys(newErrors).length === 0) {
+      setIsSubmitted(true);
+    }
   };
+
+  // ล้างค่าทุกช่อง แล้วกลับไปหน้าฟอร์ม
+  const handleRestart = () => {
+    setName("");
+    setEmail("");
+    setSelectedMovie("");
+    setComment("");
+    setErrors({});
+    setIsSubmitted(false);
+  };
+
+  if (isSubmitted) {
+    return (
+      <SurveySummary
+        name={name.trim()}
+        email={email.trim()}
+        movie={movies.find((movie) => movie.title === selectedMovie)}
+        comment={comment.trim()}
+        onRestart={handleRestart}
+      />
+    );
+  }
 
   return (
     <form
